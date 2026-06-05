@@ -1,0 +1,18 @@
+{
+  "name": "alert-service",
+  "version": "1.0.0",
+  "description": "DLQ Monitoring and Operational Alerting Service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "kafkajs": "^2.2.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
