@@ -1,0 +1,3 @@
+{
+  "ignore": ["facebook_db.json", "logs/*.log"]
+}
