@@ -1,0 +1,24 @@
+global:
+  resolve_timeout: 5m
+
+# Định nghĩa cách nhóm các cảnh báo và luồng gửi
+route:
+  group_by: ['alertname']
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 1h
+  receiver: 'slack-notifications'
+
+# Danh sách các kênh nhận cảnh báo
+receivers:
+  - name: 'slack-notifications'
+    slack_configs:
+      - api_url: 'https://hooks.slack.com/services/YOUR_WORKSPACE_ID/YOUR_CHANNEL_ID/YOUR_TOKEN_KEY'
+        channel: '#ops-alerts'
+        send_resolved: true
+        title: '🚨 [ALERT: {{ .Status | toUpper }}] Kafka DLQ Alert'
+        text: >-
+          *Alert:* {{ .CommonAnnotations.summary }}
+          *Description:* {{ .CommonAnnotations.description }}
+          *Severity:* {{ .CommonLabels.severity }}
+          *Timestamp:* {{ .CommonLabels.timestamp }}

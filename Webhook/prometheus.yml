@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 15s # Định kỳ scrape metrics mỗi 15 giây
+  evaluation_interval: 15s # Định kỳ đánh giá các rules cảnh báo mỗi 15 giây
+
+# Cấu hình kết nối tới Alertmanager để gửi các cảnh báo khi được kích hoạt
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - 'alertmanager:9093'
+
+# Tải các rules chứa quy tắc cảnh báo
+rule_files:
+  - 'alert.rules.yml'
+
+# Cấu hình các target cần scrape
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'alert-service'
+    static_configs:
+      - targets: ['alert-service:3004'] # Kết nối tới alert-service chạy cổng 3004

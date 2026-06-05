@@ -1,0 +1,13 @@
+groups:
+  - name: kafka_dlq_alerts
+    rules:
+      - alert: KafkaDLQActiveMessages
+        # Kích hoạt khi có ít nhất 1 message lỗi xuất hiện trong DLQ
+        expr: kafka_dlq_messages_total > 0
+        # Duy trì điều kiện trong 10s trước khi chính thức chuyển sang trạng thái FIRING
+        for: 10s 
+        labels:
+          severity: critical
+        annotations:
+          summary: "Có tin nhắn lỗi xuất hiện trong Kafka Dead Letter Queue (DLQ)"
+          description: "Hệ thống phát hiện có sự kiện không thể xử lý trong topic dead_letter. Yêu cầu kiểm tra ngay."
