@@ -1,0 +1,3 @@
+{
+  "ignore": ["lifecycle_db.json", "state_store.json"]
+}
